@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马来西亚之旅 · 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F3EC;
+  --ink: #1A1714;
+  --ink-soft: #4A453F;
+  --ink-muted: #8A837A;
+  --kl-blue: #1B5FA4;
+  --kl-blue-soft: #E8F0F8;
+  --kk-green: #0E6E54;
+  --kk-green-soft: #E3F2EB;
+  --transit-amber: #8A5C0E;
+  --transit-amber-soft: #FAF0DC;
+  --accent: #C4873A;
+  --divider: rgba(26,23,20,0.1);
+  --card-bg: #FFFFFF;
+  --shadow: 0 1px 12px rgba(26,23,20,0.07);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* HEADER */
+.hero {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 52px 24px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, rgba(196,135,58,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(27,95,164,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  color: var(--cream);
+}
+.hero-title em { font-style: italic; color: #D4A96A; }
+.hero-dates {
+  font-size: 13px;
+  color: rgba(247,243,236,0.6);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+.hero-divider {
+  width: 40px; height: 1px;
+  background: var(--accent);
+  margin: 18px auto;
+  opacity: 0.6;
+}
+.hero-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.route-city {
+  display: flex; flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.route-city-code {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--cream);
+}
+.route-city-name {
+  font-size: 10px;
+  color: rgba(247,243,236,0.5);
+  letter-spacing: 0.08em;
+}
+.route-arrow {
+  color: var(--accent);
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* LEGEND */
+.legend-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 14px 20px;
+  background: white;
+  border-bottom: 1px solid var(--divider);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.leg-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--divider);
+  background: var(--cream);
+  transition: all 0.2s;
+  user-select: none;
+}
+.leg-item:hover { border-color: var(--ink-soft); }
+.leg-item.active-filter { border-color: var(--ink); background: var(--ink); color: white; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* DAY TABS */
+.tabs-wrapper {
+  overflow-x: auto;
+  padding: 16px 20px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs-wrapper::-webkit-scrollbar { display: none; }
+.tabs {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+}
+.tab {
+  padding: 7px 13px;
+  border-radius: 6px 6px 0 0;
+  font-size: 11.5px;
+  font-weight: 400;
+  cursor: pointer;
+  border: 1px solid var(--divider);
+  border-bottom: none;
+  background: rgba(255,255,255,0.5);
+  color: var(--ink-muted);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.tab:hover { background: rgba(255,255,255,0.9); color: var(--ink-soft); }
+.tab.active { background: white; color: var(--ink); font-weight: 500; border-color: var(--divider); }
+.tab.kl.active { color: var(--kl-blue); }
+.tab.kk.active { color: var(--kk-green); }
+.tab.tr.active { color: var(--transit-amber); }
+
+/* DAY CARD */
+.day-panel { display: none; }
+.day-panel.active { display: block; }
+.day-container {
+  background: white;
+  border: 1px solid var(--divider);
+  border-top: none;
+  margin: 0 20px 24px;
+  border-radius: 0 0 12px 12px;
+}
+.day-header {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--divider);
+}
+.day-header.kl { background: var(--kl-blue-soft); }
+.day-header.kk { background: var(--kk-green-soft); }
+.day-header.tr { background: var(--transit-amber-soft); }
+.day-header-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 6px;
+}
+.day-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.day-title.kl { color: #0C407A; }
+.day-title.kk { color: #084D3A; }
+.day-title.tr { color: #5C3A06; }
+.day-sub {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 300;
+}
+.day-sub.kl { color: var(--kl-blue); }
+.day-sub.kk { color: var(--kk-green); }
+.day-sub.tr { color: var(--transit-amber); }
+.city-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.city-badge.kl { background: var(--kl-blue); color: white; }
+.city-badge.kk { background: var(--kk-green); color: white; }
+.city-badge.tr { background: var(--transit-amber); color: white; }
+
+/* TIMELINE */
+.timeline { padding: 14px 20px; }
+.section-label {
+  font-size: 9.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin: 14px 0 6px;
+  padding-left: 26px;
+}
+.section-label:first-child { margin-top: 0; }
+.tl-item {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+.tl-item:last-child { margin-bottom: 0; }
+.tl-time {
+  min-width: 68px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+}
+.tl-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 14px;
+}
+.tl-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.tl-line {
+  width: 1px;
+  flex: 1;
+  min-height: 10px;
+  background: var(--divider);
+  margin-top: 3px;
+}
+.tl-content { flex: 1; }
+.tl-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.tl-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  line-height: 1.55;
+  font-weight: 300;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 400;
+}
+.tag-fly { background: #EEECFD; color: #3D3490; }
+.tag-lng { background: #FDE8F0; color: #8A2244; }
+.tag-htl { background: #E5F2DC; color: #2A5C12; }
+.tag-tip { background: var(--transit-amber-soft); color: var(--transit-amber); }
+.tag-eat { background: var(--kk-green-soft); color: var(--kk-green); }
+.tag-new { background: var(--kl-blue-soft); color: var(--kl-blue); }
+.tag-free { background: #F0EFE8; color: #5A5650; }
+
+/* NOTICE BOXES */
+.notice {
+  margin: 0 20px 14px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  border-left: 3px solid;
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.notice b { font-weight: 500; }
+.notice.info { background: var(--kl-blue-soft); border-color: var(--kl-blue); color: #0C407A; }
+.notice.warn { background: var(--transit-amber-soft); border-color: var(--accent); color: #5C3A06; }
+.notice.ok { background: var(--kk-green-soft); border-color: var(--kk-green); color: #084D3A; }
+.notice.red { background: #FCEAEA; border-color: #C43C3C; color: #6B1A1A; }
+
+/* QUICK SUMMARY */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  padding: 16px 20px 20px;
+}
+.summary-card {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--divider);
+}
+.summary-card-label {
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.summary-card-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.summary-card-sub {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  font-weight: 300;
+}
+
+/* TIPS SECTION */
+.tips-section {
+  margin: 0 20px 24px;
+  background: white;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tips-header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 12px 18px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 13px;
+}
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+}
+.tip-item {
+  padding: 14px 18px;
+  border-right: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+}
+.tip-item:last-child { border-right: none; }
+.tip-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.tip-body {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 24px 20px 32px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-weight: 300;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .hero { padding: 36px 16px 32px; }
+  .day-container { margin: 0 10px 20px; }
+  .tabs-wrapper { padding: 12px 10px 0; }
+  .timeline { padding: 12px 14px; }
+  .notice { margin: 0 10px 10px; }
+  .summary-grid { padding: 12px 14px 16px; }
+  .tips-section { margin: 0 10px 20px; }
+}
+
+/* PASSWORD GATE */
+#pw-gate {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #1A1714;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+#pw-box {
+  width: 100%; max-width: 340px;
+  text-align: center;
+}
+#pw-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C4873A;
+  margin-bottom: 14px;
+  font-weight: 300;
+}
+#pw-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: #F7F3EC;
+  margin-bottom: 6px;
+}
+#pw-sub {
+  font-size: 12px;
+  color: rgba(247,243,236,0.45);
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+#pw-divider {
+  width: 32px; height: 1px;
+  background: #C4873A;
+  margin: 0 auto 32px;
+  opacity: 0.5;
+}
+#pw-input {
+  width: 100%;
+  background: rgba(247,243,236,0.07);
+  border: 1px solid rgba(247,243,236,0.15);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 15px;
+  color: #F7F3EC;
+  font-family: 'Noto Sans SC', sans-serif;
+  text-align: center;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 12px;
+}
+#pw-input::placeholder { color: rgba(247,243,236,0.3); letter-spacing: 0.04em; }
+#pw-input:focus { border-color: rgba(196,135,58,0.6); }
+#pw-input.error { border-color: rgba(220,80,80,0.7); animation: shake 0.3s ease; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+#pw-btn {
+  width: 100%;
+  background: #C4873A;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 13px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: opacity 0.2s;
+}
+#pw-btn:hover { opacity: 0.88; }
+#pw-err {
+  font-size: 12px;
+  color: rgba(220,100,100,0.9);
+  margin-top: 10px;
+  min-height: 18px;
+  font-weight: 300;
+}
+#main-content { display: none; }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="pw-gate">
+  <div id="pw-box">
+    <div id="pw-eyebrow">私人行程</div>
+    <div id="pw-title">马来西亚之旅</div>
+    <div id="pw-divider"></div>
+    <div id="pw-sub">请输入访问密码</div>
+    <input id="pw-input" type="password" placeholder="Password" autocomplete="off" />
+    <button id="pw-btn" onclick="checkPw()">进入行程 →</button>
+    <div id="pw-err"></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-content">
+<div class="hero">
+  <div class="hero-eyebrow">2025 旅行行程</div>
+  <div class="hero-title">马来西亚之旅<br><em>Malaysia</em></div>
+  <div class="hero-dates">Aug 24 — Sep 1, 2025 &nbsp;·&nbsp; 9 天</div>
+  <div class="hero-divider"></div>
+  <div class="hero-route">
+    <div class="route-city"><div class="route-city-code">HKG</div><div class="route-city-name">香港</div></div>
+    <div class="route-arrow">→</div>
+    <div class="route-city"><div class="route-city-code">KUL</div><div class="route-city-name">吉隆坡</div></div>
+    <div class="route-arrow">→</div>
+    <div class="route-city"><div class="route-city-code">BKI</div><div class="route-city-name">亚庇</div></div>
+    <div class="route-arrow">→</div>
+    <div class="route-city"><div class="route-city-code">HKG</div><div class="route-city-name">香港</div></div>
+  </div>
+</div>
+
+<!-- QUICK SUMMARY -->
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="summary-card-label">吉隆坡住宿</div>
+    <div class="summary-card-value">DoubleTree by Hilton KL</div>
+    <div class="summary-card-sub">8/24–8/27 · Hilton Gold 含早餐</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-card-label">亚庇住宿</div>
+    <div class="summary-card-value">Holiday Inn Express KK</div>
+    <div class="summary-card-sub">8/27–8/31 · IHG</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-card-label">航班</div>
+    <div class="summary-card-value">CX725 · OD1006 · UO791</div>
+    <div class="summary-card-sub">国泰 / Batik Air / HK Express</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-card-label">必须提前预订</div>
+    <div class="summary-card-value">双子塔天桥 · Klias团 · Kinabalu团</div>
+    <div class="summary-card-sub">旺季极易售罄</div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <div class="leg-item" onclick="filterAll()" id="filter-all"><div class="leg-dot" style="background:#1A1714"></div>全部</div>
+  <div class="leg-item" onclick="filterType('tr')" id="filter-tr"><div class="leg-dot" style="background:#8A5C0E"></div>转机/飞行日</div>
+  <div class="leg-item" onclick="filterType('kl')" id="filter-kl"><div class="leg-dot" style="background:#1B5FA4"></div>吉隆坡</div>
+  <div class="leg-item" onclick="filterType('kk')" id="filter-kk"><div class="leg-dot" style="background:#0E6E54"></div>亚庇</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <div class="tab tr active" onclick="showDay('d1')" id="tab-d1">8/24 出发→KL</div>
+    <div class="tab kl" onclick="showDay('d2')" id="tab-d2">8/25 KL Day 1</div>
+    <div class="tab kl" onclick="showDay('d3')" id="tab-d3">8/26 KL Day 2</div>
+    <div class="tab tr" onclick="showDay('d4')" id="tab-d4">8/27 KL→KK</div>
+    <div class="tab kk" onclick="showDay('d5')" id="tab-d5">8/28 KK Day 1</div>
+    <div class="tab kk" onclick="showDay('d6')" id="tab-d6">8/29 KK Day 2</div>
+    <div class="tab kk" onclick="showDay('d7')" id="tab-d7">8/30 KK Day 3</div>
+    <div class="tab kk" onclick="showDay('d8')" id="tab-d8">8/31 KK Day 4</div>
+    <div class="tab tr" onclick="showDay('d9')" id="tab-d9">9/1 返港</div>
+  </div>
+</div>
+
+<!-- D1 -->
+<div class="day-panel active" id="panel-d1">
+  <div class="day-container">
+    <div class="day-header tr">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title tr">8月24日（周日）— 珠海出发，经港珠澳大桥，抵达吉隆坡</div>
+          <div class="day-sub tr">CX725 HKG→KUL 12:40起飞 | The Pier 贵宾室 3小时 | 入住 DoubleTree KL</div>
+        </div>
+        <div class="city-badge tr">转机日</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:00</div><div class="tl-node"><div class="tl-dot" style="background:#534AB7"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">珠海出发，包车走港珠澳大桥</div><div class="tl-note">含口岸通关+行驶约1小时，8月旺季堵车风险高。07:00出发确保09:00前抵港机场。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:00–09:00</div><div class="tl-node"><div class="tl-dot" style="background:#534AB7"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">抵达香港机场 — CX 值机 + 托运 + 过安检</div><div class="tl-note">预留约45分钟。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">09:40</div><div class="tl-node"><div class="tl-dot" style="background:#C43C7A"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">进入 Cathay Pacific The Pier 贵宾室</div>
+          <div class="tags"><span class="tag tag-lng">Lounge · 约3小时</span></div>
+          <div class="tl-note">CX725 国泰运营，The Pier 在 Gate 63 附近（需乘 APM 内部列车）。含私人 Day Suite（建议进入即预订）、à la carte 餐饮、淋浴。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:10</div><div class="tl-node"><div class="tl-dot" style="background:#534AB7"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">离开贵宾室 → 前往登机口</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:40</div><div class="tl-node"><div class="tl-dot" style="background:#534AB7"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">CX725 起飞 HKG → KUL</div>
+          <div class="tags"><span class="tag tag-fly">飞行约3.5小时</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:10</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">抵达 KLIA Terminal 1 — 入境 + 提取行李</div><div class="tl-note">约45分钟。加拿大护照免签马来西亚。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">KLIA Express → KL Sentral → Grab 至酒店（约50分钟）</div><div class="tl-note">KLIA Express 约28分钟（55 MYR）。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">入住 DoubleTree by Hilton KL</div>
+          <div class="tags"><span class="tag tag-htl">Check-in</span></div>
+          <div class="tl-note">Hilton Gold 含两位免费早餐（Makan Kitchen）。可礼貌申请延迟退房，但不保证。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:45</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div></div>
+        <div class="tl-content"><div class="tl-title">外出晚餐 — Jalan Alor 夜市</div><div class="tl-note">步行约10分钟，烤鱼、椰浆饭、串烧，顺便熟悉周边。</div></div>
+      </div>
+    </div>
+    <div class="notice info"><b>贵宾室说明：</b>CX725 为国泰运营，可进入 Cathay Pacific 旗下贵宾室。具体等级取决于舱位或 Cathay/Oneworld 会员级别。The Pier（First）含 Day Suite，建议提前预订。</div>
+  </div>
+</div>
+
+<!-- D2 -->
+<div class="day-panel" id="panel-d2">
+  <div class="day-container">
+    <div class="day-header kl">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title kl">8月25日（周一）— 吉隆坡 Day 1：历史地标 + KL Tower 日落 + KLCC 夜景</div>
+          <div class="day-sub kl">Merdeka Square → Central Market → KL Tower（17:20–19:20 日落）→ KLCC 灯光秀</div>
+        </div>
+        <div class="city-badge kl">KL</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">酒店早餐 — Makan Kitchen</div>
+          <div class="tags"><span class="tag tag-eat">Gold 免费两位</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:45</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Merdeka Square 独立广场</div><div class="tl-note">早上光线好、人少。苏丹阿都沙末大厦、国旗广场、国家清真寺外围漫步。约1.5小时。Grab约15分钟（15 MYR）。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:30</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Central Market 中央市场 + Petaling Street 茨厂街</div><div class="tl-note">步行5分钟，手工艺品+唐人街，约1.5小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:15</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">午餐 — 茨厂街</div><div class="tl-note">云吞面、猪肠粉，约1小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">13:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">酒店午休（避正午高温）</div><div class="tl-note">约2小时，32–35°C 正午不宜户外。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:45</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">出发前往 KL Tower</div><div class="tl-note">Grab约15分钟，17:00抵达。KL Tower、Observation Deck（276m室内）和 Sky Deck（300m户外）是同一座塔内三个层次，购 combo ticket 一次全搞定。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:00–17:20</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">进塔购票 + 乘梯上顶</div><div class="tl-note">建议提前 Klook 购票（约110–130 MYR combo）避免排队。高速电梯54秒到顶。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:20–19:20</div><div class="tl-node"><div class="tl-dot" style="background:#C4873A"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Sky Deck 日落观景</div>
+          <div class="tags"><span class="tag tag-tip">日落黄金时段</span></div>
+          <div class="tl-note">KL 8月日落约19:00–19:20。户外开放平台，无玻璃遮挡，可正面拍摄双子塔。日落前可在室内冷气 Observation Deck 等候，日落前20分钟出到 Sky Deck。Sky Box 玻璃地板体验。<br><b>注意：</b>Sky Deck 遇暴雨关闭，出发前查天气。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:40</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Grab → KLCC 区域（约5–10分钟）</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:00–21:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div></div>
+        <div class="tl-content"><div class="tl-title">KLCC 喷泉灯光秀 + 晚餐</div><div class="tl-note">喷泉灯光秀约20:00/21:00各一场，KLCC公园草坪，免费。晚餐在 Suria KLCC 内或周边，看完夜景约21:30回酒店。</div></div>
+      </div>
+    </div>
+    <div class="notice info"><b>KL Tower 结构：</b>Observation Deck（276m 室内冷气）、Sky Deck（300m 户外无遮挡）、Sky Box（玻璃延伸盒）均在同一座塔内，17:00到达完全足够，无需提前出发。</div>
+  </div>
+</div>
+
+<!-- D3 -->
+<div class="day-panel" id="panel-d3">
+  <div class="day-container">
+    <div class="day-header kl">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title kl">8月26日（周二）— 吉隆坡 Day 2：宗教文化游览日</div>
+          <div class="day-sub kl">Batu Caves（印度教）→ 天后宫（华人）→ Perdana 植物园 → 伊斯兰艺术博物馆</div>
+        </div>
+        <div class="city-badge kl">KL</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">酒店早餐 — Makan Kitchen</div><div class="tags"><span class="tag tag-eat">Gold 免费两位</span></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:15</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">出发前往 Batu Caves 黑风洞</div><div class="tl-note">Grab约30分钟（30–40 MYR）。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:45–10:30</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Batu Caves 黑风洞游览</div><div class="tl-note">272级彩色台阶，山顶印度教神庙，约1.5小时。<br>着装须遮肩盖膝（现场有纱笼），注意猴子抢食物和墨镜。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:00</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Thean Hou Temple 天后宫</div><div class="tl-note">从 Batu Caves Grab约30分钟。六层华人庙宇，结合佛道儒三教。山顶可俯瞰KL全景，拍照极佳。约1–1.5小时，免费。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">午餐 — Perdana 植物园周边</div><div class="tl-note">天后宫 Grab约15分钟至 Lake Gardens 周边餐厅，约1小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">13:30</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Perdana Botanical Garden 植物园</div><div class="tags"><span class="tag tag-free">免费</span></div><div class="tl-note">KL最古老公园（1888年），92公顷，兰花园（800+种）、芙蓉花园、湖边漫步。可加购 KL Bird Park（世界最大自由飞行鸟园，3000只，约20 MYR）。约2小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">15:30</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Islamic Arts Museum 伊斯兰艺术博物馆</div><div class="tl-note">步行5分钟，东南亚最大，7000+件展品，门票约14 MYR。约1–1.5小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Grab 回酒店休整</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div></div>
+        <div class="tl-content"><div class="tl-title">晚餐 — Jalan Alor / Bukit Bintang</div><div class="tl-note">步行可达，最后一晚在KL好好吃一顿。明天飞亚庇。</div></div>
+      </div>
+    </div>
+    <div class="notice ok">一天走过马来西亚三大文化宗教：印度教（Batu Caves）→ 华人文化（天后宫）→ 自然+伊斯兰（植物园+博物馆），体验层次丰富。</div>
+  </div>
+</div>
+
+<!-- D4 -->
+<div class="day-panel" id="panel-d4">
+  <div class="day-container">
+    <div class="day-header tr">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title tr">8月27日（周三）— 吉隆坡最后半天 + 飞亚庇</div>
+          <div class="day-sub tr">退房 → KLCC 晨走 + Aquaria → KLIA T1 贵宾室 → OD1006 19:40</div>
+        </div>
+        <div class="city-badge tr">转机日</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">酒店最后一次早餐 — Makan Kitchen</div><div class="tags"><span class="tag tag-eat">Gold 免费</span></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">09:00</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">上午游览 — KLCC Park 晨走 + Kampung Baru</div><div class="tl-note">KLCC Park 清晨仰望双子塔，或前往附近 Kampung Baru（传统马来村落），感受摩天楼包围中的百年马来木屋。约2小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">返回酒店退房（12:00标准退房）</div><div class="tl-note">Hilton Gold 可礼貌申请延至14:00，但不保证。行李可寄存前台。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">午餐</div><div class="tl-note">酒店周边或 KLCC Suria 美食广场。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">14:00</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Aquaria KLCC 水族馆</div><div class="tl-note">Suria KLCC 地下，步行可达，5000+海洋生物，步行隧道鲨鱼从头顶游过。门票约80 MYR，约1.5小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">15:45</div><div class="tl-node"><div class="tl-dot" style="background:#8A5C0E"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">取回行李 → KLIA Express → KLIA T1</div><div class="tl-note">约16:15抵机场。OD1006 从 KLIA Terminal 1 出发（不是 KLIA2）。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:15</div><div class="tl-node"><div class="tl-dot" style="background:#8A5C0E"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Batik Air 值机（Row E，E9–E18）</div><div class="tl-note">建议提前网上值机直接托运，约30分钟。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:00</div><div class="tl-node"><div class="tl-dot" style="background:#C43C7A"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">KLIA T1 贵宾室（约2小时）</div>
+          <div class="tags"><span class="tag tag-lng">Lounge · 晚餐在此解决</span></div>
+          <div class="tl-note">凭 Priority Pass / Dragon Pass 进入 Plaza Premium 或 Travel Club Lounge。<b>重要：</b>Batik Air 本身不含贵宾室，请出发前确认信用卡 Priority Pass 权益有效。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:10</div><div class="tl-node"><div class="tl-dot" style="background:#8A5C0E"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">前往登机口</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:40</div><div class="tl-node"><div class="tl-dot" style="background:#8A5C0E"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">OD1006 起飞 KUL → BKI</div><div class="tags"><span class="tag tag-fly">Batik Air · 约2.5小时</span></div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">22:10</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">抵达亚庇 BKI T1 → Grab 至酒店（约15分钟）</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">22:45</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div></div>
+        <div class="tl-content"><div class="tl-title">入住 Holiday Inn Express KK</div><div class="tags"><span class="tag tag-htl">Check-in</span></div></div>
+      </div>
+    </div>
+    <div class="notice red"><b>Priority Pass 权益：</b>Batik Air 不含贵宾室，须持独立 Priority Pass 进入 KLIA T1 的 Plaza Premium / Travel Club Lounge。出发前用信用卡确认权益是否有效及剩余次数。</div>
+  </div>
+</div>
+
+<!-- D5 -->
+<div class="day-panel" id="panel-d5">
+  <div class="day-container">
+    <div class="day-header kk">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title kk">8月28日（周四）— 亚庇 Day 1：TAR 海洋公园 + Tanjung Aru 日落</div>
+          <div class="day-sub kk">Manukan + Sapi 岛浮潜 · 8月最佳日落点</div>
+        </div>
+        <div class="city-badge kk">KK</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">外出早餐</div>
+          <div class="tl-note"><b>推荐：</b><br>• Yee Fung Laksa（127 Jalan Gaya）— 亚庇名物，RM11，大虾+香茅汤底<br>• Fook Yuen Cafe（Gaya Street）— 传统咖啡馆，Kaya Toast + 白咖啡<br>• Keng Wan Hing（80 Jalan Gaya，1984年老字号）— 菠萝包、叉烧包远近驰名</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">07:45</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">前往 Jesselton Point 码头（步行/Grab 5分钟）</div><div class="tl-note">旺季08:00前到达购快艇票，避免售罄。也可请酒店礼宾部提前预订。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:30</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">快艇出发 → Manukan + Sapi 岛</div>
+          <div class="tags"><span class="tag tag-new">TAR Marine Park</span></div>
+          <div class="tl-note">公园费25 MYR + 快艇来回约35–45 MYR。两岛同票自由往返，Sapi 浮潜更好，Manukan 设施更完善。<br><b>带什么：</b>防晒SPF50+、防水袋、换洗衣、凉鞋、饮用水、现金约RM100。<br><b>不要带：</b>贵重首饰、非防水设备。<br><b>行李存放：</b>Manukan 付费储物柜（5–10 MYR），手机装防水袋。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">09:00–14:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">浮潜、游泳、沙滩</div><div class="tl-note">浮潜装备可租（约20 MYR）。珊瑚丰富，能见度好。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">14:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">返回市区 — 午餐 + 酒店休整</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:15</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Tanjung Aru 沙滩看日落</div>
+          <div class="tags"><span class="tag tag-tip">8月最佳日落点</span></div>
+          <div class="tl-note">Grab约15分钟。8月日落约18:30–19:00，17:45到达占好位置。8月 Signal Hill 日落被 Gaya 岛遮挡，Tanjung Aru 才是无遮挡最佳点。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:15</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div></div>
+        <div class="tl-content"><div class="tl-title">晚餐 — Filipino Market 菲律宾市场</div><div class="tl-note">自选海鲜即烧，步行约10分钟，价格实惠氛围热闹。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D6 -->
+<div class="day-panel" id="panel-d6">
+  <div class="day-container">
+    <div class="day-header kk">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title kk">8月29日（周五）— 亚庇 Day 2：早上 Signal Hill + 下午 Klias 萤火虫团</div>
+          <div class="day-sub kk">14:30 接团 · 21:30 返回 · 上午充分利用</div>
+        </div>
+        <div class="city-badge kk">KK</div>
+      </div>
+    </div>
+    <div class="section-label">上午自由（Klias 下午才接团）</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">外出早餐 — Yee Fung Laksa / Fook Yuen Cafe</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:30</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Signal Hill Observatory 晨游</div>
+          <div class="tags"><span class="tag tag-free">免费</span></div>
+          <div class="tl-note">早上可见神山轮廓（8月早晨较清），360度俯瞰全市+TAR公园岛屿。Grab约10分钟，或从 Atkinson Clock Tower 步行267级台阶（有树荫）。约1小时。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">KK Waterfront + Atkinson Clock Tower 老街区</div><div class="tl-note">Atkinson Clock Tower（1905年，KK最古老建筑），Waterfront 海边散步，Gaya Street 咖啡馆。约1.5小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">午餐</div><div class="tl-note">Kah Hiong Ngiu Chap（牛杂）或本地餐厅。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">13:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">酒店休息，准备 Klias 行装</div><div class="tl-note">带：长袖衣裤（防蚊）、帽子、DEET防蚊液、折叠雨衣、双筒望远镜、矿泉水、护照复印件、小额现金。</div></div>
+      </div>
+    </div>
+    <div class="section-label">Klias 萤火虫团（已核实下午出发）</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">14:15–14:30</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">接团巴士酒店接人</div><div class="tl-note">已核实：接团时间约14:15–14:30，非早上。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">抵达 Klias — 茶点招待</div><div class="tl-note">本地茶/咖啡配马来糕点。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:45–18:15</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">黄昏游船 — 寻找长鼻猴、银叶猴</div><div class="tl-note">傍晚动物最活跃，约1.5小时。可见长鼻猴、猕猴、鳄鱼、水鸟。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:15–19:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">传统 Kampung 式自助晚餐（含在团费）</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:30–20:30</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">萤火虫夜游</div><div class="tl-note">日落后沿河观赏大规模萤火虫，如圣诞树般点缀红树林。<b>禁用手机闪光灯</b>（会驱散萤火虫）。约1小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:30</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">返回亚庇（约2小时）→ 21:30–21:45 返回酒店</div></div>
+      </div>
+    </div>
+    <div class="notice ok"><b>报名：</b>Klias 团可在 Klook 或 Viator 预订，或联系 Only In Borneo Tours。约150–200 MYR/人含接送+晚餐。8月旺季建议提前1–2周。</div>
+  </div>
+</div>
+
+<!-- D7 -->
+<div class="day-panel" id="panel-d7">
+  <div class="day-container">
+    <div class="day-header kk">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title kk">8月30日（周六）— 亚庇 Day 3：神山公园 Kinabalu Park 全天</div>
+          <div class="day-sub kk">UNESCO 世界遗产 · 热带雨林徒步 · 猪笼草 + 兰花</div>
+        </div>
+        <div class="city-badge kk">KK</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">06:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">外出早餐</div><div class="tl-note">October Coffee Gaya 或 Yee Fung Laksa，轻便早餐。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">07:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">出发前往神山公园（约1.5–2小时）</div><div class="tl-note">参团07:00酒店接送，或自驾88km。带外套（山上15–20°C），防水鞋，雨衣，足量饮水。<br><b>自驾需持：</b>加拿大驾照 + CAA国际驾照IDP，马来西亚靠左行驶右舵。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:30</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Kinabalu Park 入场办理</div><div class="tl-note">门票约20 MYR，当天购，徒步需随行向导。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">09:00–13:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Silau-Silau / Liwagu 步道徒步</div><div class="tl-note">平缓步道3–5km，全程热带雨林，可见猪笼草、多种兰花、犀鸟。气候凉爽，约4小时含拍照。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">13:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">午餐 — Kundasang 镇（5分钟）</div><div class="tl-note">农庄风味餐厅，凉爽宜人。可顺游 Kundasang 战争纪念公园（免费，远眺神山）。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">15:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">返回亚庇（约2小时）→ 约17:00返回</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div></div>
+        <div class="tl-content"><div class="tl-title">晚餐 — Welcome Seafood / Harbour City</div><div class="tl-note">亚庇顶级海鲜餐厅，建议提前订座。</div></div>
+      </div>
+    </div>
+    <div class="notice ok"><b>报名：</b>神山公园团可在 Klook / Viator 预订，或联系 Borneo Dream、SI Tour 等当地旅行社。含接送约200–300 MYR/人。</div>
+  </div>
+</div>
+
+<!-- D8 -->
+<div class="day-panel" id="panel-d8">
+  <div class="day-container">
+    <div class="day-header kk">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title kk">8月31日（周日）— 亚庇 Day 4：Gaya Street 早市 + 告别漫步 + 深夜飞香港</div>
+          <div class="day-sub kk">马来西亚国庆日 · 12:00 退房 · 机场贵宾室晚餐 · UO791 01:15</div>
+        </div>
+        <div class="city-badge kk">KK</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">06:30</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Gaya Street Sunday Market 周日早市</div>
+          <div class="tags"><span class="tag tag-tip">仅周日 · 必去</span><span class="tag tag-free">免费</span></div>
+          <div class="tl-note">06:00–12:00，亚庇最热闹早市。手工艺品、土产、本地食物、古玩，边逛边吃早餐。步行约5分钟，约2小时。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">09:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">KK City Mosque 水上清真寺</div><div class="tl-note">Grab约15分钟，外观拍照+参观，着装遮体，约1小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">午餐 + 购买伴手礼</div><div class="tl-note">Center Point Sabah 购买沙巴白咖啡、燕窝、海鲜干货等。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">酒店退房（12:00标准），行李寄存前台</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">13:00–15:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">商场避暑 — October Coffee House / Imago Mall</div><div class="tl-note">退房后最佳据点。October Coffee House（Lorong Dewan）是 KK 最佳精品咖啡馆，喝咖啡、充电、发呆。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">15:00–17:00</div><div class="tl-node"><div class="tl-dot" style="background:#0E6E54"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Atkinson Clock Tower + Heritage Walk 老城区</div>
+          <div class="tags"><span class="tag tag-free">免费</span></div>
+          <div class="tl-note">步行路线：Atkinson Clock Tower（1905年，二战中极少数幸存建筑）→ Australia Place / Lorong Dewan（文创街区）→ Todak Waterfront（"I Love KK"标志 + Hyatt外墙16幅本地艺术壁画）。全程约1–1.5小时轻松漫步，有树荫。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:00–18:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">KK Waterfront 傍晚海边</div><div class="tl-note">海风吹拂，在 Waterfront 酒吧/咖啡馆坐坐，看夕阳方向，告别亚庇。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:00</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">晚餐 — Filipino Market 海鲜</div><div class="tl-note">轻食为主，深夜航班不宜过饱。约1小时。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:30</div><div class="tl-node"><div class="tl-dot" style="background:#888"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">取回行李 → Grab 前往机场（约15–20分钟）</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:00–20:30</div><div class="tl-node"><div class="tl-dot" style="background:#8A5C0E"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">办理值机 + 安检</div><div class="tl-note">HK Express UO791，建议提前网上办理，注意行李额需提前购买。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">21:00</div><div class="tl-node"><div class="tl-dot" style="background:#C43C7A"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">进入机场贵宾室</div>
+          <div class="tags"><span class="tag tag-lng">Lounge · 约2.5小时 · 晚餐在此</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">23:30</div><div class="tl-node"><div class="tl-dot" style="background:#8A5C0E"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">离开贵宾室 → 前往登机口</div><div class="tl-note">凌晨1:15起飞，值机约23:45–00:15开放，提前30分钟到登机口。</div></div>
+      </div>
+    </div>
+    <div class="notice warn"><b>UO791 注意：</b>HK Express 廉价航空，行李额须提前购买，现场加价贵数倍。深夜柜台人手有限，建议提前网上值机。</div>
+  </div>
+</div>
+
+<!-- D9 -->
+<div class="day-panel" id="panel-d9">
+  <div class="day-container">
+    <div class="day-header tr">
+      <div class="day-header-top">
+        <div>
+          <div class="day-title tr">9月1日（周一）— 凌晨离开亚庇，返回香港</div>
+          <div class="day-sub tr">UO791 BKI→HKG 01:15起飞 | 04:45抵港</div>
+        </div>
+        <div class="city-badge tr">返程日</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">01:15</div><div class="tl-node"><div class="tl-dot" style="background:#8A5C0E"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">UO791 起飞 BKI → HKG</div><div class="tags"><span class="tag tag-fly">HK Express · 约3.5小时</span></div><div class="tl-note">廉价航空，机上可补眠。</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">04:45</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">抵达香港机场 → 入境（约30分钟）</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">05:15</div><div class="tl-node"><div class="tl-dot" style="background:#1B5FA4"></div></div>
+        <div class="tl-content"><div class="tl-title">前往珠海 / 市区</div><div class="tl-note">港珠澳大桥口岸24小时运营，建议提前查凌晨班车时刻。Airport Express 首班约05:50。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-section">
+  <div class="tips-header">实用贴士 &amp; 注意事项</div>
+  <div class="tips-grid">
+    <div class="tip-item">
+      <div class="tip-title">必须提前预订</div>
+      <div class="tip-body">双子塔天桥观景台（165 MYR，常售罄）/ Klias 萤火虫团（Klook/Viator，提前1–2周）/ 神山公园团（提前1周）</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-title">贵宾室权益</div>
+      <div class="tip-body">HKG：CX The Pier（国泰运营航班）/ KLIA T1：须持 Priority Pass（Batik Air 不含）/ BKI：出发前确认权益</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-title">自驾马来西亚</div>
+      <div class="tip-body">须持加拿大驾照 + CAA 国际驾照（IDP，约$25 CAD）。靠左行驶，右舵车。沙巴道路整体安全，山路注意急弯。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-title">汇率参考</div>
+      <div class="tip-body">1 CAD ≈ 3.4 MYR（约）。岛屿快艇约45 MYR，Klias 团约150–200 MYR，神山公园约200–300 MYR/人</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-title">岛屿浮潜</div>
+      <div class="tip-body">带防晒SPF50+、防水袋、凉鞋。储物柜约5–10 MYR。手机装防水袋，不要带贵重品入水。浮潜装备可租约20 MYR。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-title">天气</div>
+      <div class="tip-body">8月干季，KL午后有雷阵雨（Sky Deck 遇雨关闭），KK整体晴好。随身备折叠雨伞。</div>
+    </div>
+  </div>
+</div>
+
+<footer>马来西亚 · Aug 24 – Sep 1, 2025 &nbsp;·&nbsp; 吉隆坡 3晚 &nbsp;+&nbsp; 亚庇 4晚</footer>
+
+<script>
+const days = ['d1','d2','d3','d4','d5','d6','d7','d8','d9'];
+const dayType = {d1:'tr',d2:'kl',d3:'kl',d4:'tr',d5:'kk',d6:'kk',d7:'kk',d8:'kk',d9:'tr'};
+
+function showDay(id) {
+  days.forEach(d => {
+    document.getElementById('panel-'+d).classList.remove('active');
+    document.getElementById('tab-'+d).classList.remove('active');
+  });
+  document.getElementById('panel-'+id).classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  // scroll tab into view
+  const tab = document.getElementById('tab-'+id);
+  tab.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+
+let currentFilter = 'all';
+
+function filterAll() {
+  currentFilter = 'all';
+  document.querySelectorAll('.leg-item').forEach(el => el.classList.remove('active-filter'));
+  document.getElementById('filter-all').classList.add('active-filter');
+  days.forEach(d => {
+    document.getElementById('tab-'+d).style.display = '';
+  });
+  // show first visible day
+  showDay(days[0]);
+}
+
+function filterType(type) {
+  currentFilter = type;
+  document.querySelectorAll('.leg-item').forEach(el => el.classList.remove('active-filter'));
+  document.getElementById('filter-'+type).classList.add('active-filter');
+  const visible = days.filter(d => dayType[d] === type);
+  days.forEach(d => {
+    document.getElementById('tab-'+d).style.display = dayType[d] === type ? '' : 'none';
+  });
+  if (visible.length > 0) showDay(visible[0]);
+}
+
+// init
+document.getElementById('filter-all').classList.add('active-filter');
+
+function checkPw(){
+  var CORRECT = 'Malaysia202608';
+  var v = document.getElementById('pw-input').value;
+  var inp = document.getElementById('pw-input');
+  var err = document.getElementById('pw-err');
+  if(v === CORRECT){
+    document.getElementById('pw-gate').style.display='none';
+    document.getElementById('main-content').style.display='block';
+    sessionStorage.setItem('ml_auth','1');
+    err.textContent='';
+  } else {
+    inp.classList.add('error');
+    err.textContent='密码错误，请重试';
+    setTimeout(function(){ inp.classList.remove('error'); }, 400);
+    inp.value='';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  var input = document.getElementById('pw-input');
+  if(input){
+    input.addEventListener('keydown', function(e){
+      if(e.key==='Enter') checkPw();
+    });
+    input.focus();
+  }
+  if(sessionStorage.getItem('ml_auth')==='1'){
+    document.getElementById('pw-gate').style.display='none';
+    document.getElementById('main-content').style.display='block';
+  }
+});
+</script>
+</div><!-- end main-content -->
+</body>
+</html>
